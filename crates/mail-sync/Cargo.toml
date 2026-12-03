@@ -1,0 +1,13 @@
+[package]
+name = "pigeon-mail-sync"
+description = "A small, read-only IMAP4rev1 client: sans-I/O protocol code and a blocking transport with STARTTLS and a pinned certificate."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustls.workspace = true
+rustls-pemfile.workspace = true
+thiserror.workspace = true
