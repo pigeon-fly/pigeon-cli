@@ -13,7 +13,11 @@ use std::process::ExitCode;
 use clap::{Args, Parser, Subcommand};
 
 #[derive(Parser)]
-#[command(name = "pigeon", version, about = "A command-line client for Pigeon spaces")]
+#[command(
+    name = "pigeon",
+    version,
+    about = "A command-line client for Pigeon spaces"
+)]
 struct Cli {
     #[command(subcommand)]
     command: Command,
