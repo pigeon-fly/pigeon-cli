@@ -5,6 +5,7 @@
 use anyhow::Result;
 
 /// The Keychain service every item is stored under.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
 pub const SERVICE: &str = "dev.pigeon.cli";
 
 /// Item names, so every caller spells them the same way.
