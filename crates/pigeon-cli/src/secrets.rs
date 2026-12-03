@@ -37,7 +37,9 @@ pub fn default_store() -> Result<Box<dyn SecretStore>> {
     if std::env::var("PIGEON_SECRETS").as_deref() != Ok("file") {
         return Ok(Box::new(keychain::Keychain));
     }
-    Ok(Box::new(file::FileStore::new(crate::config::Config::dir()?.join("secrets.json"))))
+    Ok(Box::new(file::FileStore::new(
+        crate::config::Config::dir()?.join("secrets.json"),
+    )))
 }
 
 #[cfg(target_os = "macos")]

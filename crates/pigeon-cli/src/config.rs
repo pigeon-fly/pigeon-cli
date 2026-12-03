@@ -32,6 +32,9 @@ pub struct Platform {
     pub client_id: String,
     /// The loopback redirect URIs registered, tried in order until one's port is free.
     pub redirect_uris: Vec<String>,
+    /// The name this computer registered under, such as `Pigeon CLI (Studio)`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub client_name: Option<String>,
 }
 
 /// A space (an instance) and what the CLI remembers about it.
@@ -63,7 +66,9 @@ impl Config {
     pub fn load() -> Result<Self> {
         let path = Self::dir()?.join("config.toml");
         match std::fs::read_to_string(&path) {
-            Ok(text) => toml::from_str(&text).with_context(|| format!("reading {}", path.display())),
+            Ok(text) => {
+                toml::from_str(&text).with_context(|| format!("reading {}", path.display()))
+            }
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Self::default()),
             Err(e) => Err(e).with_context(|| format!("reading {}", path.display())),
         }
@@ -102,8 +107,9 @@ impl Config {
         let name = name
             .or(self.default_space.as_deref())
             .context("no space chosen: run `pigeon space authorize`, or pass --space")?;
-        self.space(name)
-            .with_context(|| format!("unknown space `{name}`: run `pigeon space authorize --space {name}`"))
+        self.space(name).with_context(|| {
+            format!("unknown space `{name}`: run `pigeon space authorize --space {name}`")
+        })
     }
 }
 
@@ -126,7 +132,8 @@ pub fn write_private(path: &std::path::Path, bytes: &[u8]) -> Result<()> {
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        tmp.as_file().set_permissions(std::fs::Permissions::from_mode(0o600))?;
+        tmp.as_file()
+            .set_permissions(std::fs::Permissions::from_mode(0o600))?;
     }
     tmp.write_all(bytes)?;
     tmp.as_file().sync_all()?;
