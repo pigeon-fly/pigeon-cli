@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["crates/mail-sync", "crates/pigeon-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/pigeon-fly/pigeon-cli"
+publish = false
+
+[workspace.dependencies]
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "logging", "tls12"] }
+rustls-pemfile = "2"
+sha2 = "0.10"
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"

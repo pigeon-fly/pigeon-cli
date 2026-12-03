@@ -8,8 +8,40 @@ pigeon space authorize     # sign this Mac in to a space: OAuth, allowed with yo
 pigeon data import         # an interactive wizard; first: email from Proton Mail
 ```
 
-Status: **designed, nothing built.** See [docs/design.md](docs/design.md) for the example
-session, the diagrams and the phases.
+Status: **v0.1**, the first version. See [docs/design.md](docs/design.md) for the example
+session, the diagrams, what v0.1 ships and the phases after it.
+
+## Build
+
+```sh
+cargo build --release      # target/release/pigeon
+```
+
+Signed, notarized macOS releases come later (design phase 7).
+
+## Use
+
+```sh
+pigeon space authorize     # opens your browser; allow with your passkey
+pigeon space list          # spaces you can use; * marks the default
+pigeon space status        # who this Mac acts for
+pigeon data import         # the wizard: email › Proton Mail › Bridge
+pigeon data import --resume
+pigeon data import status
+```
+
+Before importing Proton Mail:
+
+1. Install and sign in to [Proton Mail Bridge](https://proton.me/mail/bridge) on the same Mac.
+2. Export Bridge's TLS certificate (Bridge › Settings › Advanced) and note its IMAP username
+   and password (Bridge's own, not your Proton password).
+3. Turn on **Data Ingest Email** for your space, and set its mail-import key (the
+   `MAIL_IMPORT_KEY` secret of the space's Data Worker, 32 characters or more). In v0.1 the
+   CLI signs uploads with that key; passkey-approved upload grants replace it later.
+
+The wizard asks for anything it needs that no flag gives (`pigeon data import --help`).
+Secrets go to the macOS Keychain under `dev.pigeon.cli`, never to files or logs. Proton is
+only read: nothing is flagged, moved or deleted.
 
 ## What it is
 

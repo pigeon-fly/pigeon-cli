@@ -33,6 +33,25 @@ pigeon data import              # interactive wizard; first: email › protonmai
 | C14 | **The platform changes land in the platform**, through its Lander, as separate changes the CLI's phases wait on (below). This repository never carries Worker code. |
 | C12 | **Interactive by default, scriptable by flags.** Every wizard answer has a flag; `--yes` skips confirmations but never the passkey. |
 
+## v0.1: what the initial version ships
+
+v0.1 needs no platform change, so it can ship before phases 2a and 4 land:
+
+- **Sign-in without re-registering (stands in for C5).** The platform matches a redirect URI
+  exactly, but a client may register several. The CLI registers four loopback URIs
+  (`http://127.0.0.1:<port>/callback`, ports drawn once per Mac) and listens on the first one
+  that is free. It registers again only when none is free or with `--reregister`. C5 still
+  lands later, so any port works.
+- **Uploads are signed with the space's mail-import key (stands in for C8).** This is how the
+  Python client signs: an HMAC over each request, with a key the person sets in the Data
+  Worker's secrets. The CLI keeps the key in the Keychain. Per-run grants issued on a passkey
+  approval, and the `data-mail-local-import` card (C7), replace it in phase 4; until then the
+  plan screen says which signing is in use.
+- **Proton Mail through Bridge only.** The export method (phase 6) and the other providers
+  come later. The wizard lists them as "(soon)".
+- **No dry run yet.** The plan screen shows folders and message counts; the Worker's staged
+  route has no dry-run mode for this path.
+
 ## Example session
 
 ```text
@@ -353,3 +372,5 @@ These land in `pigeon-security/pigeon` (C14). The CLI phase that needs each is g
   loopback clients registering again on each new port, hence C5. Nothing built.
 - 2026-12-03: moved to its own public repository, `pigeon-fly/pigeon-cli` (C11, C13, C14):
   the platform's changes split out as platform dependencies, CI and releases on GitHub Actions.
+- 2026-12-03: v0.1 scoped (above): several registered loopback ports, HMAC-signed uploads,
+  Bridge only. Built with sub-agents in three parts: mail-sync, sign-in and API, import.
